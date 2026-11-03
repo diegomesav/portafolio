@@ -1,0 +1,423 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>InfiniData · Software a la medida para empresas colombianas</title>
+  <meta name="description" content="Plataformas de gestión a la medida para transporte de carga, inmobiliarias y propiedad horizontal. Diseño, desarrollo y despliegue en la nube por Diego Mesa.">
+  <meta name="author" content="Diego Mesa">
+  <meta name="theme-color" content="#F6F9FC" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#07111F" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CO">
+  <meta property="og:title" content="InfiniData · Software a la medida">
+  <meta property="og:description" content="Trayecta, Predia y Copropia: plataformas de gestión para transporte, inmobiliarias y propiedad horizontal.">
+  <meta property="og:image" content="assets/img/og-image.png">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
+  <link rel="stylesheet" href="assets/css/styles.css">
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      root.classList.add('js');
+      try {
+        var t = localStorage.getItem('theme');
+        if (t === 'light' || t === 'dark') root.setAttribute('data-theme', t);
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <!-- Iconos (sprite) -->
+  <svg width="0" height="0" class="sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-truck" viewBox="0 0 24 24"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2"/><path d="M15 18H9"/><path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.62l-3.48-4.35A1 1 0 0 0 17.52 8H14"/><circle cx="17" cy="18" r="2"/><circle cx="7" cy="18" r="2"/></symbol>
+    <symbol id="i-house" viewBox="0 0 24 24"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .71-1.53l7-6a2 2 0 0 1 2.58 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/><path d="M10 6h4"/><path d="M10 10h4"/><path d="M10 14h4"/><path d="M10 18h4"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65"/><path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m17 8-5-5-5 5"/><path d="M12 3v12"/></symbol>
+    <symbol id="i-calc" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M8 6h8"/><path d="M16 14v4"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z"/><path d="M7 21h10"/><path d="M12 3v18"/><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></symbol>
+    <symbol id="i-code" viewBox="0 0 24 24"><path d="m16 18 6-6-6-6"/><path d="m8 6-6 6 6 6"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></symbol>
+    <symbol id="i-plug" viewBox="0 0 24 24"><path d="M12 22v-5"/><path d="M9 8V2"/><path d="M15 8V2"/><path d="M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></symbol>
+    <symbol id="i-github" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-gitlab" viewBox="0 0 24 24"><path d="m22 13.29-3.33-10a.42.42 0 0 0-.8 0l-2.26 6.67H8.39L6.13 3.29a.42.42 0 0 0-.8 0L2 13.29a.74.74 0 0 0 .27.83L12 21l9.73-6.88a.74.74 0 0 0 .27-.83Z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3 20 12 6 21Z"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5"/><path d="M12 15V3"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M9 21H3v-6"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></symbol>
+  </svg>
+
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="#inicio" aria-label="InfiniData, ir al inicio">
+        <img class="logo logo--light" src="assets/img/logo-h-light.png" alt="InfiniData" width="853" height="126">
+        <img class="logo logo--dark" src="assets/img/logo-h-dark.png" alt="InfiniData" width="853" height="126">
+      </a>
+
+      <nav class="nav" id="menu" aria-label="Principal" data-nav>
+        <a href="#soluciones">Soluciones</a>
+        <a href="#capacidades">Capacidades</a>
+        <a href="#servicios">Servicios</a>
+        <a href="#sobre-mi">Sobre mí</a>
+        <a class="btn btn--primary btn--sm nav-cta" href="#contacto">Hablemos</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-label="Cambiar tema">
+          <svg class="icon icon--sun" aria-hidden="true"><use href="#i-sun"/></svg>
+          <svg class="icon icon--moon" aria-hidden="true"><use href="#i-moon"/></svg>
+        </button>
+        <button class="icon-btn menu-btn" type="button" data-menu-toggle aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+          <svg class="icon icon--menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon--close" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <!-- HERO -->
+    <section class="hero" id="inicio">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot" aria-hidden="true"></span>Software a la medida · Hecho en Colombia</p>
+          <h1>Plataformas que ordenan tu operación y <span class="grad-text">tus números</span>.</h1>
+          <p class="lead">Diseño, construyo y despliego sistemas de gestión para empresas colombianas, con la normativa local incorporada desde el primer día. Hoy tengo tres plataformas en producción: transporte de carga, inmobiliarias y propiedad horizontal.</p>
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#soluciones">Ver soluciones <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            <a class="btn btn--ghost" href="#contacto">Solicitar una demo</a>
+          </div>
+          <ul class="hero-facts" role="list">
+            <li><strong>3</strong><span>plataformas SaaS en producción</span></li>
+            <li><strong>+4 años</strong><span>construyendo con Python y datos</span></li>
+            <li><strong>Azure</strong><span>despliegue y operación en la nube</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <figure class="frame frame--hero">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>trayecta · costos y ganancia</span></div>
+            <img src="assets/img/screens/hero-trayecta.webp" width="1392" height="680" alt="Trayecta: tablero de costos y ganancia con ingreso, costo total, ganancia y margen por viaje." fetchpriority="high">
+          </figure>
+          <figure class="frame frame--overlay">
+            <div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>copropia · pagos</span></div>
+            <img src="assets/img/screens/hero-copropia.webp" width="610" height="500" alt="Copropia: pago por transferencia reportado por un residente, listo para aprobar o rechazar.">
+          </figure>
+          <div class="float-card float-card--a" aria-hidden="true">
+            <span class="float-icon float-icon--trayecta"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <div><b>Margen por viaje</b><small>calculado al cerrar cada ruta</small></div>
+          </div>
+          <div class="float-card float-card--b" aria-hidden="true">
+            <span class="float-icon float-icon--predia"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div><b>Rol Gerente</b><small>9 permisos asignados</small></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOLUCIONES -->
+    <section class="section" id="soluciones" aria-labelledby="soluciones-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Soluciones</p>
+          <h2 id="soluciones-title">Tres plataformas, una misma base sólida</h2>
+          <p>Cada producto nació de un problema real de operación. Todos comparten seguridad, roles, reportes y despliegue en la nube, y se adaptan a la forma de trabajar de cada empresa.</p>
+        </header>
+
+        <nav class="product-index reveal" aria-label="Plataformas">
+          <a class="product-pill" href="#trayecta" style="--pc: var(--c-trayecta); --pcs: var(--c-trayecta-soft)">
+            <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
+            <span><b>Trayecta</b><small>Transporte de carga</small></span>
+          </a>
+          <a class="product-pill" href="#predia" style="--pc: var(--c-predia); --pcs: var(--c-predia-soft)">
+            <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span>
+            <span><b>Predia</b><small>Inmobiliarias</small></span>
+          </a>
+          <a class="product-pill" href="#copropia" style="--pc: var(--c-copropia); --pcs: var(--c-copropia-soft)">
+            <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
+            <span><b>Copropia</b><small>Propiedad horizontal</small></span>
+          </a>
+        </nav>
+
+        <!-- Trayecta -->
+        <article class="product reveal" id="trayecta" style="--pc: var(--c-trayecta); --pcs: var(--c-trayecta-soft)" aria-labelledby="trayecta-title">
+          <div class="product-copy">
+            <div class="product-intro">
+            <div class="product-badge">
+              <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-truck"/></svg></span>
+              <span>Transporte de carga</span>
+            </div>
+            <h3 id="trayecta-title">Trayecta</h3>
+            <p class="product-tagline">Cada viaje con su costo, su ganancia y su conductor.</p>
+            <p>Sistema para transportadoras que reúne viajes, flota, conductores, nómina, préstamos y reparaciones en un solo panel. La rentabilidad de cada ruta deja de calcularse en Excel al final del mes.</p>
+            <a class="btn btn--product" href="https://wa.me/573136118672?text=Hola%20Diego%2C%20quiero%20una%20demo%20de%20Trayecta." target="_blank" rel="noopener">Solicitar demo de Trayecta <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="feature-list" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Viajes con ciclo completo:</b> programado, en curso, finalizado o cerrado con novedad (falla mecánica, accidente).</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Costos y ganancia por viaje:</b> viáticos, gastos del conductor y costos adicionales, con margen automático.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Portal del conductor:</b> registra viáticos y gastos de cada ruta y la plataforma calcula lo que la empresa debe reponer.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Flota y reparaciones:</b> camiones propios y de terceros, capacidad, disponibilidad, taller, grúa y costo.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Nómina y préstamos:</b> salario, comisiones y deducciones; abonos a capital e intereses con cartera al día.</span></li>
+            </ul>
+          </div>
+          <div class="product-media" data-tabs>
+            <div class="tabs" role="tablist" aria-label="Capturas de Trayecta">
+              <button role="tab" id="tr-t1" aria-controls="tr-p1" aria-selected="true">Costos y ganancia</button>
+              <button role="tab" id="tr-t2" aria-controls="tr-p2" aria-selected="false" tabindex="-1">Resumen</button>
+              <button role="tab" id="tr-t3" aria-controls="tr-p3" aria-selected="false" tabindex="-1">Flota</button>
+            </div>
+            <div role="tabpanel" id="tr-p1" aria-labelledby="tr-t1">
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>trayecta · costos y ganancia</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: costos y ganancia"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/trayecta-costos.webp" width="1512" height="680" loading="lazy" alt="Tablero de costos y ganancia de Trayecta con ingreso, costo total, ganancia, margen y la tabla de viajes."></figure>
+            </div>
+            <div role="tabpanel" id="tr-p2" aria-labelledby="tr-t2" hidden>
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>trayecta · resumen de operación</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: resumen de operación"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/trayecta-resumen.webp" width="1512" height="680" loading="lazy" alt="Resumen de operación de Trayecta con clientes activos, camiones disponibles, conductores, cartera de préstamos y viajes en curso."></figure>
+            </div>
+            <div role="tabpanel" id="tr-p3" aria-labelledby="tr-t3" hidden>
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>trayecta · camiones</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: flota de camiones"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/trayecta-camiones.webp" width="1512" height="680" loading="lazy" alt="Listado de camiones de Trayecta con placa, marca, carrocería, capacidad y estado."></figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Predia -->
+        <article class="product product--flip reveal" id="predia" style="--pc: var(--c-predia); --pcs: var(--c-predia-soft)" aria-labelledby="predia-title">
+          <div class="product-copy">
+            <div class="product-intro">
+            <div class="product-badge">
+              <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-house"/></svg></span>
+              <span>Inmobiliarias</span>
+            </div>
+            <h3 id="predia-title">Predia</h3>
+            <p class="product-tagline">Inventario, propietarios y permisos bajo control.</p>
+            <p>Plataforma para inmobiliarias que arriendan y venden. Centraliza los inmuebles con sus fotos y propietarios, protege los datos personales de cada tercero y deja que cada cargo vea solo lo que le corresponde.</p>
+            <a class="btn btn--product" href="https://wa.me/573136118672?text=Hola%20Diego%2C%20quiero%20una%20demo%20de%20Predia." target="_blank" rel="noopener">Solicitar demo de Predia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="feature-list" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Inmuebles completos:</b> tipo, oferta (arriendo o venta), estado, estrato, áreas, matrícula inmobiliaria y fotos con portada.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Copropietarios:</b> varios dueños por inmueble con su porcentaje de participación, validado al 100 %.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Terceros y habeas data:</b> personas naturales y jurídicas (CC, CE, NIT, pasaporte, PPT) con autorización de datos e historial (Ley 1581).</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Roles a la medida:</b> catálogo de permisos con dependencias para gerente, asesor comercial, cartera o auxiliar.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Multiempresa y auditoría:</b> cada inmobiliaria en su propio espacio, con registro de quién hizo qué.</span></li>
+            </ul>
+          </div>
+          <div class="product-media" data-tabs>
+            <div class="tabs" role="tablist" aria-label="Capturas de Predia">
+              <button role="tab" id="pr-t1" aria-controls="pr-p1" aria-selected="true">Roles y permisos</button>
+              <button role="tab" id="pr-t2" aria-controls="pr-p2" aria-selected="false" tabindex="-1">Nuevo inmueble</button>
+            </div>
+            <div role="tabpanel" id="pr-p1" aria-labelledby="pr-t1">
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>predia · roles</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: roles y permisos"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/predia-roles.webp" width="1512" height="680" loading="lazy" alt="Pantalla de roles de Predia con el rol Gerente y su catálogo de permisos por módulo."></figure>
+            </div>
+            <div role="tabpanel" id="pr-p2" aria-labelledby="pr-t2" hidden>
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>predia · nuevo inmueble</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: registro de inmueble"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/predia-inmueble.webp" width="1512" height="680" loading="lazy" alt="Formulario de registro de inmueble en Predia con tipo, estado, dirección, oferta, canon y propietarios."></figure>
+            </div>
+          </div>
+        </article>
+
+        <!-- Copropia -->
+        <article class="product reveal" id="copropia" style="--pc: var(--c-copropia); --pcs: var(--c-copropia-soft)" aria-labelledby="copropia-title">
+          <div class="product-copy">
+            <div class="product-intro">
+            <div class="product-badge">
+              <span class="pill-icon"><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg></span>
+              <span>Propiedad horizontal</span>
+            </div>
+            <h3 id="copropia-title">Copropia</h3>
+            <p class="product-tagline">Cuotas, intereses y recaudo de conjuntos, sin hojas de cálculo.</p>
+            <p>Para administradores de conjuntos residenciales que manejan uno o varios conjuntos. Genera las cuotas, liquida la mora dentro del marco legal y verifica cada pago con su soporte.</p>
+            <a class="btn btn--product" href="https://wa.me/573136118672?text=Hola%20Diego%2C%20quiero%20una%20demo%20de%20Copropia." target="_blank" rel="noopener">Solicitar demo de Copropia <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+            <ul class="feature-list" role="list">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Cuotas por coeficiente:</b> ordinarias redondeadas a $100, valores fijos y extraordinarias; generar dos veces el mismo mes no duplica.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Intereses de mora legales:</b> compara cada mes la tasa del conjunto con la usura (art. 30, Ley 675) y cobra la menor.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Recaudo verificado:</b> el residente reporta su pago con soporte y la administración lo aprueba, rechaza o reversa.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Pagos con Bre-B y “monto con huella”:</b> cada transferencia se identifica en el extracto y el dinero llega directo a la cuenta del conjunto.</span></li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span><b>Seguridad y reportes:</b> doble factor, alertas al consejo, cargas masivas desde Excel, cartera por edades y estados de cuenta certificados.</span></li>
+            </ul>
+          </div>
+          <div class="product-media" data-tabs>
+            <div class="tabs" role="tablist" aria-label="Capturas de Copropia">
+              <button role="tab" id="co-t1" aria-controls="co-p1" aria-selected="true">Verificación de pagos</button>
+              <button role="tab" id="co-t2" aria-controls="co-p2" aria-selected="false" tabindex="-1">Saldos</button>
+            </div>
+            <div role="tabpanel" id="co-p1" aria-labelledby="co-t1">
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>copropia · pagos por verificar</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: verificación de pagos"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/copropia-verificacion.webp" width="1512" height="680" loading="lazy" alt="Verificación de pagos en Copropia: pago por transferencia reportado por el residente con opciones para ver soporte, aprobar o rechazar."></figure>
+            </div>
+            <div role="tabpanel" id="co-p2" aria-labelledby="co-t2" hidden>
+              <figure class="frame"><div class="frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>copropia · saldos</span></div>
+                <button class="zoom" type="button" data-zoom aria-label="Ampliar captura: saldos de las unidades"><svg class="icon" aria-hidden="true"><use href="#i-expand"/></svg></button>
+                <img src="assets/img/screens/copropia-saldos.webp" width="1512" height="680" loading="lazy" alt="Saldos de las unidades en Copropia: por cobrar, en mora, pagos por verificar y saldos a favor."></figure>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CAPACIDADES -->
+    <section class="section section--alt" id="capacidades" aria-labelledby="capacidades-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Capacidades</p>
+          <h2 id="capacidades-title">Lo que tu empresa recibe en cualquier proyecto</h2>
+          <p>Las mismas piezas que sostienen a Trayecta, Predia y Copropia se reutilizan para resolver tu caso, aunque sea de otro sector.</p>
+        </header>
+        <ul class="cap-grid" role="list">
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span><h3>Multiempresa</h3><p>Cada cliente con sus datos aislados: flotas, inmobiliarias o conjuntos en una misma instalación.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-users"/></svg></span><h3>Roles y permisos</h3><p>Desde roles fijos hasta catálogos de permisos configurables por cargo.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg></span><h3>Seguridad</h3><p>Autenticación JWT, doble factor con app autenticadora y confirmación reforzada en operaciones sensibles.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg></span><h3>Trazabilidad</h3><p>Historial y auditoría de los cambios críticos: quién, qué y cuándo.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg></span><h3>Cargas masivas</h3><p>Importación desde Excel o CSV con revisión previa antes de guardar un solo dato.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-calc"/></svg></span><h3>Lógica financiera</h3><p>Márgenes, cuotas por coeficiente, intereses con tope legal, cartera y abonos.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-chart"/></svg></span><h3>Reportes</h3><p>Paneles en tiempo real, exportación a Excel y documentos PDF generados automáticamente.</p></li>
+          <li class="cap reveal"><span class="cap-icon"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg></span><h3>Normativa colombiana</h3><p>NIT, estrato, matrícula inmobiliaria, Ley 675, Ley 1581 y pagos con Bre-B.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section" id="servicios" aria-labelledby="servicios-title">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="kicker">Servicios</p>
+          <h2 id="servicios-title">Cómo puedo ayudarte</h2>
+        </header>
+        <div class="svc-grid">
+          <article class="svc reveal">
+            <span class="svc-icon"><svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></span>
+            <h3>Plataformas a la medida</h3>
+            <p>Diseño y construyo tu sistema web de gestión, desde el modelo de datos hasta el despliegue, con FastAPI, React y PostgreSQL.</p>
+          </article>
+          <article class="svc reveal">
+            <span class="svc-icon"><svg class="icon" aria-hidden="true"><use href="#i-database"/></svg></span>
+            <h3>Automatización de datos y reportes</h3>
+            <p>Procesos ETL e informes automáticos conectados a PostgreSQL, Oracle o Amazon Redshift, con salida en Excel y PDF sin trabajo manual.</p>
+          </article>
+          <article class="svc reveal">
+            <span class="svc-icon"><svg class="icon" aria-hidden="true"><use href="#i-plug"/></svg></span>
+            <h3>Integraciones e IA</h3>
+            <p>Conecto tu sistema con APIs de terceros e incorporo modelos de inteligencia artificial donde de verdad aportan valor.</p>
+          </article>
+          <article class="svc reveal">
+            <span class="svc-icon"><svg class="icon" aria-hidden="true"><use href="#i-cloud"/></svg></span>
+            <h3>Nube, despliegue y soporte</h3>
+            <p>Publicación en Azure o AWS con Docker, control de versiones en Git y evolución continua después de la entrega.</p>
+          </article>
+        </div>
+
+        <ol class="steps reveal" aria-label="Proceso de trabajo">
+          <li><span class="step-n">01</span><h3>Diagnóstico</h3><p>Entiendo tu operación, tus reglas de negocio y lo que hoy se hace a mano.</p></li>
+          <li><span class="step-n">02</span><h3>Diseño</h3><p>Defino módulos, roles y datos; acordamos alcance y prioridades.</p></li>
+          <li><span class="step-n">03</span><h3>Construcción por entregas</h3><p>Versiones funcionales cortas que puedes probar con datos reales.</p></li>
+          <li><span class="step-n">04</span><h3>Despliegue y acompañamiento</h3><p>Publicación en la nube, capacitación y mejoras continuas.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- SOBRE MÍ -->
+    <section class="section section--alt" id="sobre-mi" aria-labelledby="sobre-title">
+      <div class="container about">
+        <div class="about-copy reveal">
+          <p class="kicker">Sobre mí</p>
+          <h2 id="sobre-title">Detrás de InfiniData</h2>
+          <p class="lead">Soy <b>Diego Mesa</b>, desarrollador de software. Tecnólogo en Análisis y Desarrollo de Software del SENA y estudiante de Ingeniería de Software en UNIMINUTO, con más de 4 años de experiencia en Python.</p>
+          <p>Trabajo como analista de datos de operaciones construyendo informes automáticos sobre Amazon Redshift y PostgreSQL, y en paralelo desarrollo plataformas a la medida para empresas: backend en FastAPI, frontend en React, autenticación JWT con control de acceso por roles y despliegue en Azure y AWS. También desarrollo aplicaciones de escritorio con PySide6 y apps Android con Kotlin y Jetpack Compose.</p>
+          <ul class="stack" role="list" aria-label="Tecnologías">
+            <li>Python</li><li>FastAPI</li><li>React</li><li>PostgreSQL</li><li>Amazon Redshift</li><li>Oracle</li><li>Docker</li><li>Azure App Service</li><li>AWS EC2 · RDS</li><li>JWT · RBAC</li><li>Git · GitHub · GitLab</li><li>PySide6</li><li>Kotlin · Jetpack Compose</li>
+          </ul>
+          <div class="social">
+            <a class="icon-link" href="https://www.linkedin.com/in/diego-alejandro-mesa-vasquez/" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
+            <a class="icon-link" href="https://github.com/diegomesav" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
+            <a class="icon-link" href="https://gitlab.com/Diego_Mesa" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-gitlab"/></svg>GitLab</a>
+            <a class="icon-link" href="https://play.google.com/store/apps/details?id=com.cdp.facturaap" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-play"/></svg>Google Play</a>
+            <a class="icon-link" href="Diego_Mesa.pdf" download><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Hoja de vida (PDF)</a>
+          </div>
+        </div>
+
+        <ol class="timeline reveal" aria-label="Trayectoria">
+          <li><span class="tl-date">2024 · hoy</span><h3>Analista de datos de operaciones</h3><p>Avista S.A.S. Informes automatizados sobre Redshift y PostgreSQL, scripts de cruce y limpieza de datos, reportes en Excel y PDF automáticos.</p></li>
+          <li><span class="tl-date">Frecuente</span><h3>Desarrollador freelance</h3><p>Plataformas a la medida de punta a punta: gestión de flota con roles de administrador y conductor, desplegada en AWS EC2 con PostgreSQL en RDS.</p></li>
+          <li><span class="tl-date">2024</span><h3>Formador de desarrollo web</h3><p>Instituto Politécnico Internacional. Fundamentos de programación y buenas prácticas.</p></li>
+          <li><span class="tl-date">2022 · 2024</span><h3>Auxiliar de soporte técnico</h3><p>Boomerang. Base de datos, registro de movimientos de clientes y administración del sitio web.</p></li>
+          <li><span class="tl-date">Formación</span><h3>Ingeniería de Software · UNIMINUTO</h3><p>Tecnólogo SENA (2025) · Bootcamp de Inteligencia Artificial, UdeA (2026) · Desarrollo Android, MinTIC UPB.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section class="section" id="contacto" aria-labelledby="contacto-title">
+      <div class="container">
+        <div class="cta reveal">
+          <div class="cta-copy">
+            <h2 id="contacto-title">¿Tu operación todavía vive en hojas de cálculo?</h2>
+            <p>Cuéntame cómo trabaja tu empresa y te muestro, con una demo, cómo se vería en una plataforma propia.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn--light" href="https://wa.me/573136118672?text=Hola%20Diego%2C%20quiero%20hablar%20sobre%20un%20proyecto." target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-chat"/></svg>WhatsApp · 313 611 8672</a>
+            <a class="btn btn--outline-light" href="mailto:diegomesav0130@gmail.com?subject=Proyecto%20de%20software"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>diegomesav0130@gmail.com</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand brand--footer" href="#inicio" aria-label="InfiniData, volver al inicio">
+        <img class="logo logo--light" src="assets/img/logo-h-light.png" alt="InfiniData" width="853" height="126" loading="lazy">
+        <img class="logo logo--dark" src="assets/img/logo-h-dark.png" alt="InfiniData" width="853" height="126" loading="lazy">
+      </a>
+      <p>© <span data-year>2026</span> InfiniData · Desarrollado por Diego Mesa en Colombia.</p>
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#trayecta">Trayecta</a>
+        <a href="#predia">Predia</a>
+        <a href="#copropia">Copropia</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+    </div>
+  </footer>
+
+  <dialog class="lightbox" data-lightbox aria-label="Captura ampliada">
+    <button class="icon-btn lightbox-close" type="button" data-lightbox-close aria-label="Cerrar"><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+    <img alt="" data-lightbox-img>
+  </dialog>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
