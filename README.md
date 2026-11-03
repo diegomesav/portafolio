@@ -1,5 +1,7 @@
 # InfiniData · Portafolio
 
+**En línea:** https://diegomesav.github.io/portafolio/ (se republica con cada `push` a `main`).
+
 Sitio estático (HTML, CSS y JavaScript sin dependencias ni paso de compilación) que presenta las tres plataformas de InfiniData:
 
 | Producto | Sector | Color en el sitio |
@@ -49,4 +51,4 @@ Es mejor opción que un App Service F1 para un sitio estático: no se apaga por 
 - **Contacto:** buscar `wa.me/573136118672` y `diegomesav0130@gmail.com` en `index.html`.
 - **Colores:** las variables están al inicio de `assets/css/styles.css` (`:root` para claro, `[data-theme="dark"]` y `prefers-color-scheme` para oscuro).
 - **Capturas:** reemplazar los archivos de `assets/img/screens/` conservando el nombre (1512×680 px). Revisar que no se vean correos, llaves Bre-B ni otros datos reales.
-- **Imagen para redes (`og:image`):** cuando haya dominio definitivo, cambiar la ruta relativa por la URL absoluta.
+- **Dominio propio:** si se cambia la URL, actualizar `og:url`, `og:image` y `canonical` en `index.html`.
