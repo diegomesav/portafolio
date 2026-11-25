@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pago por operaciones · Liquidación de talleres de confección</title>
+<meta name="description" content="Sus operarias siguen anotando igual y usted deja de sumar cuadernos. Liquidación por operación para talleres satélite de confección.">
+<meta property="og:title" content="Pago por operaciones">
+<meta property="og:description" content="Sus operarias siguen anotando igual y usted deja de sumar cuadernos.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#1f2433">
+<link rel="preload" href="fuentes/archivo-variable.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+  /* Fuentes servidas desde este mismo sitio (licencia SIL Open Font License), sin pedir nada a terceros. */
+  @font-face { font-family: "Archivo"; src: url("fuentes/archivo-variable.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; font-display: swap; }
+  @font-face { font-family: "Kalam"; src: url("fuentes/kalam-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Kalam"; src: url("fuentes/kalam-latin-700-normal.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+  :root {
+    --tinta: #1f2433;
+    --tinta-2: #2c3345;
+    --texto: #1f2937;
+    --suave: #5b6270;
+    --fondo: #f4f5f7;
+    --acento: #e8572a;
+    --acento-osc: #c2441c;
+    --papel: #fdfcf7;
+    --renglon: #c9d8ea;
+    --margen: #e07a7a;
+    --boligrafo: #24408e;
+    --ancho: 72rem;
+    --margen-x: 3.1rem;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    font-family: "Archivo", system-ui, sans-serif;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    color: var(--texto);
+    background: var(--fondo);
+  }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--acento); outline-offset: 3px; border-radius: 4px; }
+
+  .envoltura { max-width: var(--ancho); margin: 0 auto; padding: 0 1.25rem; }
+
+  /* Encabezado */
+  .barra { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.25rem; }
+  .marca { white-space: nowrap; font-weight: 800; font-stretch: 112%; font-size: 1.15rem; letter-spacing: -0.01em; text-decoration: none; color: var(--tinta); }
+  .marca span { color: var(--acento); }
+  .barra a.entrar { font-weight: 600; text-decoration: none; padding: .55rem .9rem; border-radius: .5rem; border: 1.5px solid var(--tinta); color: var(--tinta); white-space: nowrap; }
+  .barra a.entrar:hover { background: var(--tinta); color: #fff; }
+
+  /* Portada */
+  .portada { display: grid; grid-template-columns: 1.05fr 1fr; gap: 3.5rem; align-items: center; padding-block: 2.5rem 4.5rem; }
+  h1 {
+    font-stretch: 118%;
+    font-weight: 800;
+    font-size: clamp(2.2rem, 4.6vw, 3.6rem);
+    line-height: 1.04;
+    letter-spacing: -0.025em;
+    color: var(--tinta);
+    margin: 0 0 1.25rem;
+    max-width: 16ch;
+  }
+  .portada p.intro { font-size: 1.2rem; color: var(--suave); max-width: 34rem; margin: 0 0 2rem; }
+  .acciones { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .boton {
+    display: inline-flex; align-items: center; gap: .55rem;
+    min-height: 3.25rem; padding: .8rem 1.35rem; border-radius: .6rem;
+    font-weight: 700; font-size: 1.05rem; text-decoration: none;
+  }
+  .boton svg { width: 1.3rem; height: 1.3rem; flex: none; }
+  .boton.principal { background: var(--acento); color: #fff; }
+  .boton.principal:hover { background: var(--acento-osc); }
+  .boton.secundario { background: #fff; color: var(--tinta); border: 1.5px solid #d5d8de; }
+  .boton.secundario:hover { border-color: var(--tinta); }
+  .para-quien { margin: 1.5rem 0 0; font-size: .95rem; color: var(--suave); }
+
+  /* La hoja del cuaderno */
+  .hoja {
+    position: relative;
+    background-color: var(--papel);
+    background-image:
+      linear-gradient(90deg, transparent var(--margen-x), var(--margen) var(--margen-x), var(--margen) calc(var(--margen-x) + 1.5px), transparent calc(var(--margen-x) + 1.5px)),
+      repeating-linear-gradient(180deg, transparent 0, transparent calc(2.25rem - 1px), var(--renglon) calc(2.25rem - 1px), var(--renglon) 2.25rem);
+    background-position: 0 0, 0 1.1rem;
+    padding: 1.1rem 1.25rem 1.6rem 4rem;
+    border-radius: .35rem;
+    box-shadow: 0 1px 0 #e6e2d3, 0 18px 40px -18px rgba(31, 36, 51, .45);
+    transform: rotate(1.2deg);
+    font-family: "Kalam", cursive;
+    color: var(--boligrafo);
+    font-size: 1.22rem;
+    line-height: 2.25rem;
+  }
+  .hoja .renglon { display: flex; justify-content: space-between; gap: 1rem; white-space: nowrap; }
+  .hoja .renglon b { font-weight: 700; }
+  .hoja .cuenta { color: var(--tinta-2); }
+  .hoja .titulo-hoja { font-weight: 700; }
+  .hoja .total { margin-top: 2.25rem; display: flex; justify-content: space-between; align-items: baseline; font-weight: 700; font-size: 1.4rem; }
+  .hoja .tachado { position: relative; color: #8a94a8; font-weight: 400; margin-right: .6rem; }
+  .hoja .tachado::after {
+    content: ""; position: absolute; left: -.15rem; right: -.15rem; top: 52%;
+    height: 2px; background: #c0392b; transform: rotate(-8deg);
+  }
+  .hoja .bueno { position: relative; }
+  .hoja .subrayado { position: absolute; left: -.3rem; right: -.3rem; bottom: -.55rem; width: calc(100% + .6rem); height: .9rem; overflow: visible; }
+  .hoja .subrayado path { fill: none; stroke: var(--acento); stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 220; stroke-dashoffset: 220; animation: trazo 1.1s .6s ease-out forwards; }
+  .hoja .nota {
+    position: absolute; right: -1.25rem; top: -1.4rem;
+    background: #ffe58a; color: #5a4300; transform: rotate(4deg);
+    padding: .45rem .8rem; font-size: 1.02rem; line-height: 1.35; border-radius: 2px;
+    box-shadow: 0 6px 14px -8px rgba(0,0,0,.35); max-width: 12rem; white-space: normal;
+  }
+  @keyframes trazo { to { stroke-dashoffset: 0; } }
+
+  /* Secciones */
+  section { padding-block: 4.5rem; }
+  h2 {
+    font-stretch: 112%; font-weight: 800; letter-spacing: -0.02em;
+    font-size: clamp(1.7rem, 3vw, 2.35rem); line-height: 1.12;
+    color: var(--tinta); margin: 0 0 1rem; max-width: 24ch;
+  }
+  .bajada { color: var(--suave); max-width: 40rem; margin: 0 0 2.5rem; font-size: 1.1rem; }
+
+  .cambios { background: #fff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+  .lista-cambios { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0 3.5rem; list-style: none; margin: 0; padding: 0; }
+  .lista-cambios li { padding: 1.4rem 0 1.6rem; border-top: 2px solid var(--tinta); }
+  .lista-cambios h3 { font-size: 1.2rem; font-weight: 700; margin: 0 0 .4rem; color: var(--tinta); }
+  .lista-cambios p { margin: 0; color: var(--suave); max-width: 32rem; }
+  .cobro { margin: 2.25rem 0 0; padding: 1.1rem 1.3rem; background: #fff4ef; border-left: 4px solid var(--acento); color: var(--tinta); font-weight: 600; max-width: 44rem; }
+
+  /* Operarias */
+  .operarias { background: var(--tinta); color: #e7e9ee; }
+  .operarias h2 { color: #fff; }
+  .operarias .bajada { color: #b9bfcc; }
+  .operarias-arriba { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin-bottom: 2.75rem; }
+  .operarias-arriba .bajada { margin-bottom: 0; }
+  .requisito { display: block; margin-top: .6rem; font-size: .92rem; color: #9aa2b3; }
+  .pantallas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.75rem; list-style: none; margin: 0; padding: 0; }
+  .pantallas figure { margin: 0; }
+  .pantallas img { width: 100%; height: auto; border-radius: 1.4rem; border: 6px solid #0f1320; background: #fff; aspect-ratio: 480 / 1013; object-fit: cover; object-position: top; max-height: 34rem; }
+  .pantallas figcaption { margin-top: .85rem; color: #cfd3dc; font-weight: 600; }
+
+  /* Pasos */
+  .pasos { counter-reset: paso; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .pasos li { counter-increment: paso; position: relative; padding-top: 3.4rem; }
+  .pasos li::before {
+    content: counter(paso); position: absolute; top: 0; left: 0;
+    width: 2.5rem; height: 2.5rem; border-radius: 50%; display: grid; place-items: center;
+    background: var(--tinta); color: #fff; font-weight: 800; font-size: 1.1rem;
+  }
+  .pasos h3 { margin: 0 0 .4rem; font-size: 1.15rem; color: var(--tinta); }
+  .pasos p { margin: 0; color: var(--suave); }
+
+  /* Contacto */
+  .contacto { background: #fff; border-top: 1px solid #e5e7eb; }
+  .contacto-grid { display: grid; grid-template-columns: 1fr auto; gap: 2rem 4rem; align-items: center; }
+  .contacto .bajada { margin-bottom: 0; }
+  .vias { display: flex; flex-direction: column; gap: .75rem; min-width: 18rem; }
+  .vias .boton { justify-content: flex-start; }
+  .vias small { display: block; font-weight: 400; font-size: .9rem; opacity: .85; }
+
+  footer { padding-block: 2rem 2.5rem; color: var(--suave); font-size: .92rem; }
+  footer .envoltura { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .75rem 2rem; }
+
+  @media (max-width: 860px) {
+    .portada { grid-template-columns: 1fr; gap: 3rem; padding-block-start: 1rem; }
+    .hoja { transform: rotate(.6deg); margin: 0 .5rem; }
+    .hoja .nota { right: -.3rem; }
+    .lista-cambios { grid-template-columns: 1fr; }
+    .pasos { grid-template-columns: 1fr; gap: 1.75rem; }
+    .contacto-grid { grid-template-columns: 1fr; }
+    .vias { min-width: 0; }
+  }
+  @media (max-width: 640px) {
+    .pantallas { grid-template-columns: repeat(3, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .75rem; margin-right: -1.25rem; padding-right: 1.25rem; }
+    .pantallas li { scroll-snap-align: start; }
+    .hoja { --margen-x: 1.9rem; font-size: .92rem; padding: 1.1rem .9rem 1.4rem 2.4rem; }
+    .hoja .renglon { gap: .5rem; }
+    .hoja .total { font-size: 1.15rem; }
+    .barra a.entrar { padding: .5rem .8rem; font-size: .95rem; }
+    .barra .largo { display: none; }
+    .acciones .boton { width: 100%; justify-content: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .hoja .subrayado path { animation: none; stroke-dashoffset: 0; }
+  }
+</style>
+</head>
+<body>
+
+<header class="envoltura barra">
+  <a class="marca" href="#">Pago <span>por</span> operaciones</a>
+  <a class="entrar" href="https://confecciones-piloto.azurewebsites.net/">Entrar<span class="largo"> a la plataforma</span></a>
+</header>
+
+<main>
+  <div class="envoltura portada">
+    <div>
+      <h1>Sus operari@s siguen anotando igual. Usted deja de sumar cuadernos.</h1>
+      <p class="intro">Cada operari@ registra la referencia, la operación y las tallas que cosió. El sistema calcula cuánto se le paga a cada una, no deja registrar más de lo que trae el lote y le entrega la liquidación lista para el contador.</p>
+      <div class="acciones">
+        <a class="boton principal" data-whatsapp href="#contacto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          Escribir por WhatsApp
+        </a>
+        <a class="boton secundario" href="https://confecciones-piloto.azurewebsites.net/">Entrar a la plataforma</a>
+      </div>
+      <p class="para-quien">Para talleres satélite de confección que pagan por operación.</p>
+    </div>
+
+    <div class="hoja" role="img" aria-label="Hoja de cuaderno de una operaria con cuatro operaciones anotadas a mano y una suma corregida: 24.200 tachado y 22.400 subrayado.">
+      <div class="nota">¿Así cierra la quincena?</div>
+      <div class="renglon titulo-hoja"><span>Ref. JD-001 · Lote 1</span><span>16 al 30</span></div>
+      <div class="renglon"><span>pegar aletilla <b>T 6, 8</b></span><span class="cuenta">200 × 40 = 8.000</span></div>
+      <div class="renglon"><span>asentar aletilla <b>T 6</b></span><span class="cuenta">120 × 40 = 4.800</span></div>
+      <div class="renglon"><span>pegar cierre <b>T 8</b></span><span class="cuenta">90 × 40 = 3.600</span></div>
+      <div class="renglon"><span>unir delanteros <b>T 6, 8</b></span><span class="cuenta">60 × 100 = 6.000</span></div>
+      <div class="total">
+        <span>Total</span>
+        <span><span class="tachado">24.200</span><span class="bueno">$22.400<svg class="subrayado" viewBox="0 0 100 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 5 C 30 2, 70 2, 98 4 M6 11 C 36 8, 66 9, 95 10"/></svg></span></span>
+      </div>
+    </div>
+  </div>
+
+  <section class="cambios" aria-labelledby="t-cambios">
+    <div class="envoltura">
+      <h2 id="t-cambios">Lo que cambia para el dueño del taller</h2>
+      <p class="bajada">L@s operari@s no tienen que aprender una forma nueva de trabajar: el sistema copia la estructura del cuaderno que ya usan.</p>
+      <ul class="lista-cambios">
+        <li>
+          <h3>La quincena se liquida sola</h3>
+          <p>El sistema suma lo de cada operari@ con el precio de cada operación y le muestra cuánto pagarle, con ajustes y saldos pendientes.</p>
+        </li>
+        <li>
+          <h3>Sabe cuánto falta de cada lote</h3>
+          <p>Cada talla tiene su cantidad. Ve el avance por operación y por talla, y nadie puede registrar más unidades de las que trae el lote.</p>
+        </li>
+        <li>
+          <h3>Las que no usan celular, también</h3>
+          <p>El jefe de producción registra a nombre de un@ operari@ desde el computador. El cuaderno de papel y la app pueden convivir mientras el taller se acostumbra.</p>
+        </li>
+        <li>
+          <h3>El Excel para el contador</h3>
+          <p>Cada liquidación se descarga en Excel, con el detalle por operari@, sin pasar cuadernos a mano.</p>
+        </li>
+      </ul>
+      <p class="cobro">Paga cada mes solo por las operari@s que registraron trabajo en ese mes.</p>
+    </div>
+  </section>
+
+  <section class="operarias" aria-labelledby="t-operarias">
+    <div class="envoltura">
+      <div class="operarias-arriba">
+        <div>
+          <h2 id="t-operarias">Para sus operari@s: Mi Cuaderno</h2>
+          <p class="bajada">El mismo cuaderno, en el celular. Escogen la referencia, la operación y las tallas en tres toques, y ven cuánto llevan ganado y sus pagos anteriores.</p>
+        </div>
+        <div>
+          <a class="boton principal" href="https://play.google.com/store/apps/details?id=com.cdp.cuadernoconfecciones">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 0 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1Zm-7 15a1 1 0 0 1 1 1v1h12v-1a1 1 0 1 1 2 0v2a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1v-2a1 1 0 0 1 1-1Z"/></svg>
+            Descargar en Google Play
+          </a>
+          <span class="requisito">Celulares Android 10 o superior.</span>
+        </div>
+      </div>
+      <ul class="pantallas">
+        <li><figure><img src="img/1-cuaderno.webp" width="480" height="1013" loading="lazy" alt="Pantalla Mi cuaderno con una operación registrada, sus registros por talla y el total ganado de $8.000."><figcaption>Su cuaderno y lo que lleva ganado</figcaption></figure></li>
+        <li><figure><img src="img/3-operaciones.webp" width="480" height="1013" loading="lazy" alt="Lista de operaciones de la referencia JD-001 con su precio y lo que falta de cada una."><figcaption>Escoge la operación que cosió</figcaption></figure></li>
+        <li><figure><img src="img/2-tallas.webp" width="480" height="1013" loading="lazy" alt="Selección de tallas 6 y 8 con lo que falta de cada una y el botón Registrar $6.000."><figcaption>Marca las tallas y registra</figcaption></figure></li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="t-pasos">
+    <div class="envoltura">
+      <h2 id="t-pasos">Cómo empezar</h2>
+      <p class="bajada">Sin dejar el cuaderno de un día para otro.</p>
+      <ol class="pasos">
+        <li>
+          <h3>Me cuenta cómo liquida hoy</h3>
+          <p>Cuánt@s operari@s tiene, cómo anotan y cuánto tiempo se le va cerrando la quincena.</p>
+        </li>
+        <li>
+          <h3>Creamos su taller con una hoja real</h3>
+          <p>Cargamos una referencia suya y una hoja del cuaderno de una operaria, para que vea la cuenta con sus propios datos.</p>
+        </li>
+        <li>
+          <h3>Una quincena al lado del papel</h3>
+          <p>El cuaderno sigue como siempre y el sistema corre al lado. Al cierre comparamos las dos liquidaciones.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="contacto" id="contacto" aria-labelledby="t-contacto">
+    <div class="envoltura contacto-grid">
+      <div>
+        <h2 id="t-contacto">Hablemos de su taller</h2>
+        <p class="bajada">Escríbame y cuadramos una visita o una llamada. Soy Diego Mesa, desarrollador de la plataforma, en Medellín.</p>
+      </div>
+      <div class="vias">
+        <a class="boton principal" data-whatsapp href="#contacto">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.1 5.1 0 0 0 1.1 2.7 11.6 11.6 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg>
+          <span>Escribir por WhatsApp<small data-whatsapp-texto></small></span>
+        </a>
+        <a class="boton secundario" href="mailto:diegomesav0130@gmail.com?subject=Quiero%20conocer%20Pago%20por%20operaciones">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2Zm0 2v.4l8 5 8-5V7H4Zm16 2.8-7.5 4.7a1 1 0 0 1-1 0L4 9.8V17h16V9.8Z"/></svg>
+          <span>Escribir un correo<small>diegomesav0130@gmail.com</small></span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="envoltura">
+    <span>© 2026 Pago por operaciones, Medellín, Colombia</span>
+    <a href="https://confecciones-piloto.azurewebsites.net/privacidad">Política de privacidad</a>
+  </div>
+</footer>
+
+<script>
+  // Número de WhatsApp con indicativo de país y sin espacios ni "+": 57 y los 10 dígitos del celular.
+  const WHATSAPP = "573136118672";
+  const MENSAJE = "Hola Diego, tengo un taller de confección y quiero conocer Pago por operaciones.";
+
+  const visible = WHATSAPP.replace(/^57(\d{3})(\d{3})(\d{4})$/, "+57 $1 $2 $3");
+  document.querySelectorAll("[data-whatsapp]").forEach((a) => {
+    a.href = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(MENSAJE);
+  });
+  document.querySelectorAll("[data-whatsapp-texto]").forEach((s) => { s.textContent = visible; });
+</script>
+</body>
+</html>

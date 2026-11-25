@@ -2,3 +2,6 @@
 logo.png
 .DS_Store
 Thumbs.db
+
+# Documentos internos (correcciones y contexto de sesión)
+notas/
