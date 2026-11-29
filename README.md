@@ -2,13 +2,14 @@
 
 **En línea:** https://diegomesav.github.io/portafolio/ (se republica con cada `push` a `main`).
 
-Sitio estático (HTML, CSS y JavaScript sin dependencias ni paso de compilación) que presenta las tres plataformas de InfiniData:
+Sitio estático (HTML, CSS y JavaScript sin dependencias ni paso de compilación) que presenta las cuatro plataformas de InfiniData:
 
 | Producto | Sector | Color en el sitio |
 |---|---|---|
 | **Trayecta** | Transporte de carga | verde-turquesa |
 | **Predia** | Inmobiliarias | celeste |
 | **Copropia** | Propiedad horizontal | azul profundo |
+| **Pago por operaciones** | Talleres de confección | naranja (acento de la app) |
 
 ## Estructura
 
@@ -18,6 +19,7 @@ assets/css/styles.css      Tokens de color (tema claro/oscuro) y estilos
 assets/js/main.js          Tema, menú móvil, pestañas, visor de capturas, animaciones
 assets/img/                Logos (claro/oscuro, horizontal), favicon, imagen social
 assets/img/screens/        Capturas de las plataformas (WebP)
+landing/                   Página propia de Pago por operaciones (enlazada desde su ficha)
 Diego_Mesa.pdf             Hoja de vida (enlazada desde "Sobre mí")
 .nojekyll                  Evita que GitHub Pages procese el sitio con Jekyll
 ```

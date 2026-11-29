@@ -39,6 +39,8 @@
   --c-predia-soft: rgba(5, 155, 220, .12);
   --c-copropia: #125EB7;
   --c-copropia-soft: rgba(18, 94, 183, .11);
+  --c-operaciones: #C2441C;
+  --c-operaciones-soft: rgba(232, 87, 42, .11);
 
   --shadow-sm: 0 1px 2px rgba(11, 27, 46, .06), 0 1px 3px rgba(11, 27, 46, .05);
   --shadow-md: 0 14px 34px -16px rgba(11, 27, 46, .22);
@@ -82,6 +84,8 @@
     --c-predia-soft: rgba(5, 155, 220, .15);
     --c-copropia: #75ADF8;
     --c-copropia-soft: rgba(90, 168, 247, .15);
+    --c-operaciones: #FF8F66;
+    --c-operaciones-soft: rgba(255, 143, 102, .14);
     --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
     --shadow-md: 0 16px 36px -18px rgba(0, 0, 0, .7);
     --shadow-lg: 0 36px 80px -30px rgba(0, 0, 0, .85);
@@ -116,6 +120,8 @@
   --c-predia-soft: rgba(5, 155, 220, .15);
   --c-copropia: #75ADF8;
   --c-copropia-soft: rgba(90, 168, 247, .15);
+  --c-operaciones: #FF8F66;
+  --c-operaciones-soft: rgba(255, 143, 102, .14);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
   --shadow-md: 0 16px 36px -18px rgba(0, 0, 0, .7);
   --shadow-lg: 0 36px 80px -30px rgba(0, 0, 0, .85);
@@ -243,6 +249,8 @@ b, strong { font-weight: 700; }
   border-color: color-mix(in srgb, var(--pc) 35%, transparent);
 }
 .btn--product:hover { background: color-mix(in srgb, var(--pc) 18%, transparent); }
+.product-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.6rem; }
+.product-actions .btn--product { margin-top: 0; }
 
 .btn--light {
   background: #FFFFFF;
@@ -607,10 +615,12 @@ b, strong { font-weight: 700; }
 /* ---------- Índice de productos ---------- */
 .product-index {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: 1fr;
   gap: 12px;
   margin-bottom: clamp(40px, 6vw, 72px);
 }
+@media (min-width: 560px) { .product-index { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .product-index { grid-template-columns: repeat(4, 1fr); } }
 .product-pill {
   display: flex;
   align-items: center;
