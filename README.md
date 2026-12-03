@@ -16,10 +16,12 @@ Sitio estático (HTML, CSS y JavaScript sin dependencias ni paso de compilación
 ```
 index.html                 Página única (español)
 assets/css/styles.css      Tokens de color (tema claro/oscuro) y estilos
+assets/fonts/              Plus Jakarta Sans (servida desde el sitio) y su licencia
 assets/js/main.js          Tema, menú móvil, pestañas, visor de capturas, animaciones
 assets/img/                Logos (claro/oscuro, horizontal), favicon, imagen social
 assets/img/screens/        Capturas de las plataformas (WebP)
 landing/                   Página propia de Pago por operaciones (enlazada desde su ficha)
+404.html                   Página de error, con rutas absolutas a /portafolio/
 sitemap.xml                Mapa del sitio para Google: agregar aquí cada página nueva
 google*.html               Verificación de Search Console (no borrar)
 Diego_Mesa.pdf             Hoja de vida (enlazada desde "Sobre mí")
