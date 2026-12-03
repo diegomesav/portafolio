@@ -20,6 +20,8 @@ assets/js/main.js          Tema, menú móvil, pestañas, visor de capturas, ani
 assets/img/                Logos (claro/oscuro, horizontal), favicon, imagen social
 assets/img/screens/        Capturas de las plataformas (WebP)
 landing/                   Página propia de Pago por operaciones (enlazada desde su ficha)
+sitemap.xml                Mapa del sitio para Google: agregar aquí cada página nueva
+google*.html               Verificación de Search Console (no borrar)
 Diego_Mesa.pdf             Hoja de vida (enlazada desde "Sobre mí")
 .nojekyll                  Evita que GitHub Pages procese el sitio con Jekyll
 ```
@@ -50,7 +52,8 @@ Es mejor opción que un App Service F1 para un sitio estático: no se apaga por 
 
 ## Personalizar
 
-- **Contacto:** buscar `wa.me/573136118672` y `diegomesav0130@gmail.com` en `index.html`.
+- **Contacto:** buscar `wa.me/573136118672` y `diegomesav0130@gmail.com` en `index.html` y `landing/index.html`.
+- **Página nueva por producto:** crear su carpeta con `index.html` (título, descripción, `canonical`, Open Graph y JSON-LD propios, como en `landing/`), enlazarla desde su ficha y agregarla a `sitemap.xml`.
 - **Colores:** las variables están al inicio de `assets/css/styles.css` (`:root` para claro, `[data-theme="dark"]` y `prefers-color-scheme` para oscuro).
 - **Capturas:** reemplazar los archivos de `assets/img/screens/` conservando el nombre (1512×680 px). Revisar que no se vean correos, llaves Bre-B ni otros datos reales.
-- **Dominio propio:** si se cambia la URL, actualizar `og:url`, `og:image` y `canonical` en `index.html`.
+- **Dominio propio:** si se cambia la URL, actualizar `og:url`, `og:image`, `canonical` y JSON-LD en `index.html` y `landing/index.html`, además de `sitemap.xml`.
